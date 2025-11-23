@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Afspraak maken - Koen Oosterse Massagepraktijk</title>
+
+  <!-- EMAILJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+   
+    :root {
+      --koen-primary: #8b7355;
+      --koen-secondary: #d4c4b0;
+      --koen-accent: #a67c52;
+      --koen-jade: #87a878;
+      --koen-dark: #5a4a3a;
+      --koen-light: #f9f6f2;
+      --koen-red: #c97b7b;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, var(--koen-light) 0%, #e8dfd3 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtiele oosterse achtergrond decoratie */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(135, 168, 120, 0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -30%;
+      left: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(166, 124, 82, 0.05) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .koen-container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 60px rgba(90, 74, 58, 0.15);
+      max-width: 700px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .koen-header {
+      background: linear-gradient(135deg, var(--koen-primary), var(--koen-accent));
+      padding: 40px 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .koen-header::before {
+      content: '☯';
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      font-size: 120px;
+      opacity: 0.1;
+      color: white;
+    }
+
+    .koen-logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    .koen-subtitle {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .koen-body {
+      padding: 40px 30px;
+    }
+
+    .koen-intro {
+      text-align: center;
+      margin-bottom: 35px;
+      color: var(--koen-dark);
+    }
+
+    .koen-intro h2 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .koen-intro p {
+      font-size: 15px;
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    .koen-form-group {
+      margin-bottom: 25px;
+    }
+
+    .koen-form-label {
+      display: block;
+      font-weight: 600;
+      color: var(--koen-dark);
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .koen-form-label .required {
+      color: var(--koen-red);
+      margin-left: 3px;
+    }
+
+    .koen-form-input,
+    .koen-form-select,
+    .koen-form-textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--koen-secondary);
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: inherit;
+      transition: all 0.3s ease;
+      background: var(--koen-light);
+    }
+
+    .koen-form-input:focus,
+    .koen-form-select:focus,
+    .koen-form-textarea:focus {
+      outline: none;
+      border-color: var(--koen-jade);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(135, 168, 120, 0.1);
+    }
+
+    .koen-form-textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .koen-form-select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='%235a4a3a' d='M0 0l6 8 6-8z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 40px;
+    }
+
+    .koen-calendar-section {
+      background: var(--koen-light);
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 25px;
+    }
+
+    .koen-calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .koen-month-display {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--koen-dark);
+    }
+
+    .koen-month-nav {
+      background: var(--koen-jade);
+      color: white;
+      border: none;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .koen-month-nav:hover:not(:disabled) {
+      background: var(--koen-accent);
+      transform: scale(1.1);
+    }
+
+    .koen-month-nav:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .koen-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .koen-weekday {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--koen-dark);
+      padding: 8px 0;
+      opacity: 0.7;
+    }
+
+    .koen-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    .koen-day {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      background: white;
+      border: 2px solid var(--koen-secondary);
+      color: var(--koen-dark);
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .koen-day:hover:not(.disabled):not(.other-month) {
+      background: var(--koen-jade);
+      color: white;
+      border-color: var(--koen-jade);
+      transform: scale(1.05);
+    }
+
+    .koen-day.selected {
+      background: var(--koen-jade);
+      color: white;
+      border-color: var(--koen-accent);
+    }
+
+    .koen-day.disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      background: #f5f5f5;
+    }
+
+    .koen-day.other-month {
+      opacity: 0.2;
+      cursor: default;
+      border-color: transparent;
+    }
+
+    .koen-day.today {
+      border-color: var(--koen-accent);
+      border-width: 3px;
+    }
+
+    .koen-timeslots {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .koen-timeslot {
+      background: white;
+      border: 2px solid var(--koen-secondary);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--koen-dark);
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .koen-timeslot:hover:not(.disabled) {
+      background: var(--koen-jade);
+      color: white;
+      border-color: var(--koen-jade);
+      transform: translateY(-2px);
+    }
+
+    .koen-timeslot.selected {
+      background: var(--koen-jade);
+      color: white;
+      border-color: var(--koen-accent);
+    }
+
+    .koen-timeslot.disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      background: #f5f5f5;
+    }
+
+    .koen-timeslot.disabled::after {
+      content: '✕';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 18px;
+      color: var(--koen-red);
+    }
+
+    .koen-submit-btn {
+      width: 100%;
+      padding: 18px 30px;
+      border: none;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.3s ease;
+      background: linear-gradient(135deg, var(--koen-jade), var(--koen-accent));
+      color: white;
+      margin-top: 30px;
+    }
+
+    .koen-submit-btn:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(135, 168, 120, 0.4);
+    }
+
+    .koen-submit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .koen-success {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .koen-success-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--koen-jade);
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: white;
+      animation: koenSuccessPop 0.6s ease;
+    }
+
+    @keyframes koenSuccessPop {
+      0% { transform: scale(0); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    .koen-success h3 {
+      color: var(--koen-dark);
+      font-size: 24px;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .koen-success p {
+      color: var(--koen-dark);
+      opacity: 0.8;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .koen-info-box {
+      background: rgba(135, 168, 120, 0.1);
+      border: 2px solid var(--koen-jade);
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 20px;
+      font-size: 14px;
+      color: var(--koen-dark);
+      line-height: 1.6;
+    }
+
+    .koen-error {
+      background: rgba(201, 123, 123, 0.1);
+      border: 2px solid var(--koen-red);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: var(--koen-dark);
+      display: none;
+    }
+
+    .koen-error.show {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .koen-body { padding: 30px 20px; }
+      .koen-header { padding: 30px 20px; }
+      .koen-logo { font-size: 24px; }
+      .koen-intro h2 { font-size: 20px; }
+      .koen-days { gap: 6px; }
+      .koen-day { font-size: 13px; }
+      .koen-timeslots { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="koen-container">
+    <div class="koen-header">
+      <div class="koen-logo">KOEN</div>
+      <div class="koen-subtitle">Oosterse Massagepraktijk</div>
+    </div>
+
+    <div class="koen-body" id="koenBody">
+      <div class="koen-intro">
+        <h2>Afspraak maken</h2>
+        <p>Ervaar de balans tussen lichaam en energie</p>
+      </div>
+
+      <div class="koen-error" id="koenError"></div>
+
+      <form id="koenBookingForm">
+        <div class="koen-form-group">
+          <label class="koen-form-label">Naam <span class="required">*</span></label>
+          <input type="text" class="koen-form-input" id="koenName" placeholder="Volledige naam" required>
+        </div>
+
+        <div class="koen-form-group">
+          <label class="koen-form-label">E-mailadres <span class="required">*</span></label>
+          <input type="email" class="koen-form-input" id="koenEmail" placeholder="voorbeeld@email.nl" required>
+        </div>
+
+        <div class="koen-form-group">
+          <label class="koen-form-label">Telefoonnummer</label>
+          <input type="tel" class="koen-form-input" id="koenPhone" placeholder="06 12345678">
+        </div>
+
+        <div class="koen-form-group">
+          <label class="koen-form-label">Soort massage <span class="required">*</span></label>
+          <select class="koen-form-select" id="koenMassageType" required>
+            <option value="">Selecteer een optie</option>
+            <option value="ontspanning">Ontspanningsmassage (oosters)</option>
+            <option value="therapeutisch">Therapeutische massage</option>
+            <option value="meridiaan">Chinese meridiaanmassage</option>
+            <option value="tuina">Tuina massage</option>
+            <option value="shiatsu">Shiatsu</option>
+          </select>
+        </div>
+
+        <div class="koen-calendar-section">
+          <div class="koen-calendar-header">
+            <button type="button" class="koen-month-nav" id="koenPrevMonth">‹</button>
+            <div class="koen-month-display" id="koenMonthDisplay"></div>
+            <button type="button" class="koen-month-nav" id="koenNextMonth">›</button>
+          </div>
+
+          <div class="koen-weekdays">
+            <div class="koen-weekday">Zo</div>
+            <div class="koen-weekday">Ma</div>
+            <div class="koen-weekday">Di</div>
+            <div class="koen-weekday">Wo</div>
+            <div class="koen-weekday">Do</div>
+            <div class="koen-weekday">Vr</div>
+            <div class="koen-weekday">Za</div>
+          </div>
+
+          <div class="koen-days" id="koenDays"></div>
+
+          <div class="koen-timeslots" id="koenTimeslots" style="display: none;"></div>
+        </div>
+
+        <div class="koen-form-group">
+          <label class="koen-form-label">Klachtbeschrijving / Opmerkingen</label>
+          <textarea class="koen-form-textarea" id="koenNotes" placeholder="Beschrijf eventuele klachten of specifieke wensen..."></textarea>
+        </div>
+
+        <div class="koen-info-box">
+          Na bevestiging ontvangt u een e-mail met de details van uw afspraak. Bij annulering verzoeken wij u minimaal 24 uur van tevoren contact op te nemen.
+        </div>
+
+        <button type="submit" class="koen-submit-btn" id="koenSubmitBtn">Afspraak boeken</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    'use strict';
+
+    // === ADMIN TOEGANG CONFIGURATIE ===
+    const SECRET_TRIGGER = 'theo';
+    const SECRET_PASSWORD = 'koen123';
+
+    // === CONFIGURATIE ===
+    const CONFIG = {
+      // API configuratie - vervang met jouw gegevens
+      emailJsPublicKey: 'YOUR_EMAILJS_PUBLIC_KEY',
+      emailJsServiceId: 'YOUR_EMAILJS_SERVICE_ID',
+      emailJsTemplateId: 'YOUR_EMAILJS_TEMPLATE_ID',
+      googleSheetsUrl: 'YOUR_GOOGLE_SHEETS_WEB_APP_URL',
+      
+      // Praktijk instellingen
+      businessEmail: 'koen@oostersemassage.nl',
+      minAdvanceHours: 24,
+      monthsAhead: 2,
+      
+      // Werkuren
+      workHours: { 
+        start: '09:00', 
+        end: '18:00', 
+        slotInterval: 60 // 60 minuten per sessie
+      },
+      
+      // Werkdagen (0 = zondag, 6 = zaterdag)
+      workingDays: {
+        0: false, // zondag
+        1: true,  // maandag
+        2: true,  // dinsdag
+        3: true,  // woensdag
+        4: true,  // donderdag
+        5: true,  // vrijdag
+        6: false  // zaterdag
+      }
+    };
+
+    // === SCHEDULE SETTINGS (voor admin) ===
+    let scheduleSettings = {
+      workingDays: { 0: false, 1: true, 2: true, 3: true, 4: true, 5: true, 6: false },
+      blockedDates: []
+    };
+
+    function loadScheduleSettings() {
+      try {
+        const saved = localStorage.getItem('koenScheduleSettings');
+        if (saved) scheduleSettings = JSON.parse(saved);
+      } catch (e) { 
+        console.log('Could not load schedule settings'); 
+      }
+    }
+
+    function saveScheduleSettings() {
+      try { 
+        localStorage.setItem('koenScheduleSettings', JSON.stringify(scheduleSettings)); 
+      } catch (e) { 
+        console.log('Could not save schedule settings'); 
+      }
+    }
+
+    loadScheduleSettings();
+
+    // Initialize EmailJS if configured
+    if (CONFIG.emailJsPublicKey !== 'YOUR_EMAILJS_PUBLIC_KEY') {
+      emailjs.init(CONFIG.emailJsPublicKey);
+    }
+
+    // === STATE ===
+    let state = {
+      currentMonth: new Date(),
+      selectedDate: null,
+      selectedTime: null,
+      blockedSlots: []
+    };
+
+    // === DOM ELEMENTS ===
+    const el = {
+      form: document.getElementById('koenBookingForm'),
+      body: document.getElementById('koenBody'),
+      error: document.getElementById('koenError'),
+      monthDisplay: document.getElementById('koenMonthDisplay'),
+      prevMonth: document.getElementById('koenPrevMonth'),
+      nextMonth: document.getElementById('koenNextMonth'),
+      days: document.getElementById('koenDays'),
+      timeslots: document.getElementById('koenTimeslots'),
+      submitBtn: document.getElementById('koenSubmitBtn'),
+      name: document.getElementById('koenName'),
+      email: document.getElementById('koenEmail'),
+      phone: document.getElementById('koenPhone'),
+      massageType: document.getElementById('koenMassageType'),
+      notes: document.getElementById('koenNotes')
+    };
+
+    // === UTILITY FUNCTIONS ===
+    function getMinDate() {
+      const d = new Date();
+      d.setHours(d.getHours() + CONFIG.minAdvanceHours);
+      return d;
+    }
+
+    function getMaxDate() {
+      const d = new Date();
+      d.setMonth(d.getMonth() + CONFIG.monthsAhead);
+      return d;
+    }
+
+    function isDateAvailable(date) {
+      const min = getMinDate();
+      const max = getMaxDate();
+      const check = new Date(date + 'T00:00:00');
+      
+      if (check < min || check > max) return false;
+      
+      // Check geblokkeerde datums uit admin panel
+      if (scheduleSettings.blockedDates.includes(date)) return false;
+      
+      // Check werkdagen uit admin panel
+      return scheduleSettings.workingDays[check.getDay()];
+    }
+
+    function formatDate(dateStr) {
+      const d = new Date(dateStr + 'T00:00:00');
+      const days = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+      const months = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+      return `${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function generateTimeSlots() {
+      const slots = [];
+      const [sh, sm] = CONFIG.workHours.start.split(':').map(Number);
+      const [eh, em] = CONFIG.workHours.end.split(':').map(Number);
+      let cur = sh * 60 + sm;
+      const end = eh * 60 + em;
+      
+      while (cur < end) {
+        const h = Math.floor(cur / 60);
+        const m = cur % 60;
+        slots.push(`${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`);
+        cur += CONFIG.workHours.slotInterval;
+      }
+      
+      return slots;
+    }
+
+    function isTimeSlotAvailable(date, time) {
+      return !state.blockedSlots.some(blocked => 
+        blocked.date === date && blocked.time === time
+      );
+    }
+
+    function showError(message) {
+      el.error.textContent = message;
+      el.error.classList.add('show');
+      setTimeout(() => el.error.classList.remove('show'), 5000);
+    }
+
+    // === LOAD AVAILABILITY ===
+    function loadAvailability() {
+      if (CONFIG.googleSheetsUrl === 'YOUR_GOOGLE_SHEETS_WEB_APP_URL') {
+        console.log('Google Sheets URL niet geconfigureerd - using mock data');
+        state.blockedSlots = [];
+        return;
+      }
+
+      fetch(CONFIG.googleSheetsUrl)
+        .then(response => response.json())
+        .then(data => {
+          if (data.blockedSlots) {
+            state.blockedSlots = data.blockedSlots;
+          }
+        })
+        .catch(err => {
+          console.error('Error loading availability:', err);
+          state.blockedSlots = [];
+        });
+    }
+
+    // === RENDER CALENDAR ===
+    function renderCalendar() {
+      const year = state.currentMonth.getFullYear();
+      const month = state.currentMonth.getMonth();
+      const monthNames = ['Januari', 'Februari', 'Maart', 'April', 'Mei', 'Juni', 'Juli', 'Augustus', 'September', 'Oktober', 'November', 'December'];
+      
+      el.monthDisplay.textContent = `${monthNames[month]} ${year}`;
+      
+      const firstDay = new Date(year, month, 1);
+      const lastDay = new Date(year, month + 1, 0);
+      const prevLastDay = new Date(year, month, 0);
+      
+      const firstDayOfWeek = firstDay.getDay();
+      const daysInMonth = lastDay.getDate();
+      const daysInPrevMonth = prevLastDay.getDate();
+      
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      
+      let html = '';
+      
+      // Previous month days
+      for (let i = firstDayOfWeek - 1; i >= 0; i--) {
+        html += `<div class="koen-day other-month">${daysInPrevMonth - i}</div>`;
+      }
+      
+      // Current month days
+      for (let i = 1; i <= daysInMonth; i++) {
+        const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+        const checkDate = new Date(year, month, i);
+        const isToday = checkDate.getTime() === today.getTime();
+        const available = isDateAvailable(dateStr);
+        const selected = state.selectedDate === dateStr;
+        
+        let classes = 'koen-day';
+        if (!available) classes += ' disabled';
+        if (isToday) classes += ' today';
+        if (selected) classes += ' selected';
+        
+        html += `<div class="${classes}" data-date="${dateStr}">${i}</div>`;
+      }
+      
+      // Next month days
+      const totalCells = firstDayOfWeek + daysInMonth;
+      const remaining = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
+      for (let i = 1; i <= remaining; i++) {
+        html += `<div class="koen-day other-month">${i}</div>`;
+      }
+      
+      el.days.innerHTML = html;
+      
+      // Add click handlers
+      document.querySelectorAll('.koen-day:not(.disabled):not(.other-month)').forEach(day => {
+        day.addEventListener('click', () => {
+          state.selectedDate = day.dataset.date;
+          state.selectedTime = null;
+          renderCalendar();
+          renderTimeSlots();
+        });
+      });
+      
+      // Update navigation buttons
+      const minMonth = new Date(getMinDate().getFullYear(), getMinDate().getMonth(), 1);
+      const maxMonth = getMaxDate();
+      
+      const prevMonth = new Date(state.currentMonth);
+      prevMonth.setMonth(prevMonth.getMonth() - 1);
+      el.prevMonth.disabled = prevMonth < minMonth;
+      
+      const nextMonth = new Date(state.currentMonth);
+      nextMonth.setMonth(nextMonth.getMonth() + 1);
+      el.nextMonth.disabled = nextMonth > maxMonth;
+    }
+
+    // === RENDER TIME SLOTS ===
+    function renderTimeSlots() {
+      if (!state.selectedDate) {
+        el.timeslots.style.display = 'none';
+        return;
+      }
+      
+      el.timeslots.style.display = 'grid';
+      
+      const slots = generateTimeSlots();
+      let html = '';
+      
+      slots.forEach(time => {
+        const available = isTimeSlotAvailable(state.selectedDate, time);
+        const selected = state.selectedTime === time;
+        
+        let classes = 'koen-timeslot';
+        if (!available) classes += ' disabled';
+        if (selected) classes += ' selected';
+        
+        const title = !available ? 'Niet beschikbaar' : '';
+        
+        html += `<div class="${classes}" data-time="${time}" ${title ? `title="${title}"` : ''}>${time}</div>`;
+      });
+      
+      el.timeslots.innerHTML = html;
+      
+      // Add click handlers
+      document.querySelectorAll('.koen-timeslot:not(.disabled)').forEach(slot => {
+        slot.addEventListener('click', () => {
+          state.selectedTime = slot.dataset.time;
+          renderTimeSlots();
+        });
+      });
+    }
+
+    // === ADMIN PANEL FUNCTIES ===
+    let typedKeys = '', typingTimeout;
+
+    document.addEventListener('keypress', (e) => {
+      clearTimeout(typingTimeout);
+      typedKeys += e.key.toLowerCase();
+      if (typedKeys.includes(SECRET_TRIGGER)) { 
+        typedKeys = ''; 
+        showPasswordPrompt(); 
+      }
+      typingTimeout = setTimeout(() => typedKeys = '', 2000);
+    });
+
+    function showPasswordPrompt() {
+      const overlay = document.createElement('div');
+      overlay.id = 'koenPasswordOverlay';
+      overlay.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(4px);
+      `;
+
+      overlay.innerHTML = `
+        <div style="
+          background: white;
+          padding: 30px;
+          border-radius: 15px;
+          box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+          max-width: 400px;
+          width: 90%;
+          text-align: center;
+        ">
+          <h3 style="color: var(--koen-dark); margin-bottom: 20px; font-size: 20px;">
+            Admin Toegang
+          </h3>
+          <p style="color: var(--koen-dark); margin-bottom: 15px; font-size: 14px;">
+            Voer de toegangscode in om de beschikbaarheid te beheren:
+          </p>
+          <input type="password" id="koenPasswordInput" placeholder="Toegangscode" style="
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--koen-secondary);
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            font-family: inherit;
+          ">
+          <div id="koenPasswordError" style="
+            color: #dc3545;
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: none;
+          ">Onjuiste toegangscode</div>
+          <div style="display: flex; gap: 10px;">
+            <button id="koenPasswordCancel" style="
+              flex: 1;
+              padding: 12px 20px;
+              border: none;
+              border-radius: 8px;
+              font-size: 15px;
+              font-weight: 600;
+              cursor: pointer;
+              background: var(--koen-secondary);
+              color: var(--koen-dark);
+              font-family: inherit;
+            ">Annuleren</button>
+            <button id="koenPasswordSubmit" style="
+              flex: 1;
+              padding: 12px 20px;
+              border: none;
+              border-radius: 8px;
+              font-size: 15px;
+              font-weight: 600;
+              cursor: pointer;
+              background: linear-gradient(135deg, var(--koen-jade), var(--koen-accent));
+              color: white;
+              font-family: inherit;
+            ">Toegang</button>
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(overlay);
+
+      const input = document.getElementById('koenPasswordInput');
+      const error = document.getElementById('koenPasswordError');
+      const submitBtn = document.getElementById('koenPasswordSubmit');
+      const cancelBtn = document.getElementById('koenPasswordCancel');
+
+      input.focus();
+
+      function checkPassword() {
+        if (input.value === SECRET_PASSWORD) {
+          document.body.removeChild(overlay);
+          openAdminPanel();
+        } else {
+          error.style.display = 'block';
+          input.value = '';
+          input.focus();
+        }
+      }
+
+      submitBtn.onclick = checkPassword;
+      cancelBtn.onclick = () => document.body.removeChild(overlay);
+      input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkPassword();
+      });
+      overlay.onclick = (e) => {
+        if (e.target === overlay) document.body.removeChild(overlay);
+      };
+    }
+
+    function openAdminPanel() {
+      const overlay = document.createElement('div');
+      overlay.id = 'koenAdminOverlay';
+      overlay.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(4px);
+        overflow-y: auto;
+        padding: 20px;
+      `;
+
+      overlay.innerHTML = `
+        <div style="
+          background: var(--koen-light);
+          width: 90%;
+          max-width: 700px;
+          border-radius: 20px;
+          box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+          overflow: hidden;
+          max-height: 90vh;
+          display: flex;
+          flex-direction: column;
+        ">
+          <div style="
+            background: linear-gradient(135deg, var(--koen-primary), var(--koen-accent));
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+          ">
+            <h2 style="margin: 0; font-size: 24px; font-weight: 600;">Beschikbaarheid Beheren</h2>
+            <button id="koenAdminClose" style="
+              background: rgba(255, 255, 255, 0.2);
+              border: none;
+              width: 35px;
+              height: 35px;
+              border-radius: 50%;
+              cursor: pointer;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              color: white;
+              font-size: 24px;
+              font-weight: bold;
+            ">×</button>
+          </div>
+          
+          <div style="padding: 30px; overflow-y: auto;">
+            <div style="margin-bottom: 30px;">
+              <h3 style="color: var(--koen-dark); margin-bottom: 15px; font-size: 18px;">
+                Werkdagen instellen
+              </h3>
+              <p style="color: var(--koen-dark); margin-bottom: 15px; font-size: 14px;">
+                Vink de dagen aan waarop je <strong>beschikbaar</strong> bent voor afspraken:
+              </p>
+              <div id="koenDayToggles"></div>
+            </div>
+
+            <div style="margin-bottom: 30px;">
+              <h3 style="color: var(--koen-dark); margin-bottom: 15px; font-size: 18px;">
+                Extra vrije dagen toevoegen
+              </h3>
+              <p style="color: var(--koen-dark); margin-bottom: 15px; font-size: 14px;">
+                Voeg specifieke datums toe waarop je niet beschikbaar bent:
+              </p>
+              <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 15px;">
+                <input type="date" id="koenBlockedDate" style="
+                  flex: 1;
+                  padding: 10px;
+                  border: 2px solid var(--koen-secondary);
+                  border-radius: 8px;
+                  font-family: inherit;
+                ">
+                <button id="koenAddBlockedDate" style="
+                  padding: 10px 20px;
+                  background: var(--koen-jade);
+                  color: white;
+                  border: none;
+                  border-radius: 8px;
+                  cursor: pointer;
+                  font-weight: 600;
+                  font-family: inherit;
+                ">Toevoegen</button>
+              </div>
+              <div id="koenBlockedDatesList"></div>
+            </div>
+
+            <button id="koenSaveSettings" style="
+              width: 100%;
+              padding: 15px 30px;
+              background: linear-gradient(135deg, var(--koen-jade), var(--koen-accent));
+              color: white;
+              border: none;
+              border-radius: 12px;
+              font-size: 17px;
+              font-weight: 600;
+              cursor: pointer;
+              font-family: inherit;
+            ">Opslaan</button>
+
+            <div id="koenSaveMessage" style="
+              background: #d4edda;
+              border: 2px solid #28a745;
+              border-radius: 8px;
+              padding: 12px;
+              margin-top: 20px;
+              text-align: center;
+              color: #155724;
+              font-weight: 600;
+              display: none;
+            ">Instellingen succesvol opgeslagen!</div>
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(overlay);
+      document.body.style.overflow = 'hidden';
+
+      loadAdminSettings();
+
+      document.getElementById('koenAdminClose').onclick = () => {
+        document.body.removeChild(overlay);
+        document.body.style.overflow = '';
+      };
+
+      overlay.onclick = (e) => {
+        if (e.target === overlay) {
+          document.body.removeChild(overlay);
+          document.body.style.overflow = '';
+        }
+      };
+
+      document.getElementById('koenSaveSettings').onclick = saveAdminSettings;
+      document.getElementById('koenAddBlockedDate').onclick = addBlockedDate;
+    }
+
+    function loadAdminSettings() {
+      const days = ['Zondag', 'Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag'];
+      const container = document.getElementById('koenDayToggles');
+      
+      let html = '';
+      days.forEach((day, index) => {
+        const checked = scheduleSettings.workingDays[index] ? 'checked' : '';
+        html += `
+          <div style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background: white;
+            border: 2px solid var(--koen-secondary);
+            border-radius: 8px;
+            margin-bottom: 10px;
+          ">
+            <label style="font-weight: 500; color: var(--koen-dark); cursor: pointer; flex: 1;" for="koenDay${index}">
+              ${day}
+            </label>
+            <input type="checkbox" id="koenDay${index}" ${checked} style="
+              width: 20px;
+              height: 20px;
+              cursor: pointer;
+            ">
+          </div>
+        `;
+      });
+      
+      container.innerHTML = html;
+      renderBlockedDates();
+    }
+
+    function renderBlockedDates() {
+      const container = document.getElementById('koenBlockedDatesList');
+      
+      if (scheduleSettings.blockedDates.length === 0) {
+        container.innerHTML = '<p style="color: var(--koen-dark); opacity: 0.6; font-size: 14px;">Geen extra vrije dagen ingesteld</p>';
+        return;
+      }
+
+      let html = '<div style="display: flex; flex-wrap: wrap; gap: 10px;">';
+      scheduleSettings.blockedDates.forEach(date => {
+        html += `
+          <div style="
+            background: white;
+            border: 2px solid var(--koen-secondary);
+            border-radius: 8px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+          ">
+            <span>${formatDate(date)}</span>
+            <button onclick="window.koenRemoveBlockedDate('${date}')" style="
+              background: var(--koen-accent);
+              color: white;
+              border: none;
+              width: 20px;
+              height: 20px;
+              border-radius: 50%;
+              cursor: pointer;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 14px;
+            ">×</button>
+          </div>
+        `;
+      });
+      html += '</div>';
+      
+      container.innerHTML = html;
+    }
+
+    window.koenRemoveBlockedDate = (date) => {
+      scheduleSettings.blockedDates = scheduleSettings.blockedDates.filter(d => d !== date);
+      renderBlockedDates();
+    };
+
+    function addBlockedDate() {
+      const input = document.getElementById('koenBlockedDate');
+      const date = input.value;
+      
+      if (!date) {
+        alert('Selecteer eerst een datum');
+        return;
+      }
+      
+      if (scheduleSettings.blockedDates.includes(date)) {
+        alert('Deze datum is al toegevoegd');
+        return;
+      }
+      
+      scheduleSettings.blockedDates.push(date);
+      scheduleSettings.blockedDates.sort();
+      renderBlockedDates();
+      input.value = '';
+    }
+
+    function saveAdminSettings() {
+      // Update werkdagen
+      for (let i = 0; i < 7; i++) {
+        const checkbox = document.getElementById(`koenDay${i}`);
+        scheduleSettings.workingDays[i] = checkbox.checked;
+      }
+      
+      saveScheduleSettings();
+      
+      const msg = document.getElementById('koenSaveMessage');
+      msg.style.display = 'block';
+      setTimeout(() => msg.style.display = 'none', 3000);
+      
+      // Herrender kalender met nieuwe instellingen
+      renderCalendar();
+    }
+
+    // === FORM SUBMISSION ===
+    el.form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      if (!state.selectedDate || !state.selectedTime) {
+        showError('Selecteer eerst een datum en tijd voor uw afspraak');
+        return;
+      }
+      
+      const bookingData = {
+        name: el.name.value,
+        email: el.email.value,
+        phone: el.phone.value || 'Niet opgegeven',
+        massageType: el.massageType.options[el.massageType.selectedIndex].text,
+        date: state.selectedDate,
+        time: state.selectedTime,
+        notes: el.notes.value || 'Geen opmerkingen',
+        timestamp: new Date().toISOString()
+      };
+      
+      el.submitBtn.disabled = true;
+      el.submitBtn.textContent = 'Bezig met boeken...';
+      
+      try {
+        // Save to Google Sheets
+        if (CONFIG.googleSheetsUrl !== 'YOUR_GOOGLE_SHEETS_WEB_APP_URL') {
+          await fetch(CONFIG.googleSheetsUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(bookingData)
+          });
+        }
+        
+        // Send confirmation email
+        if (CONFIG.emailJsPublicKey !== 'YOUR_EMAILJS_PUBLIC_KEY') {
+          await emailjs.send(CONFIG.emailJsServiceId, CONFIG.emailJsTemplateId, {
+            to_name: bookingData.name,
+            to_email: bookingData.email,
+            massage_type: bookingData.massageType,
+            appointment_date: formatDate(bookingData.date),
+            appointment_time: bookingData.time,
+            phone: bookingData.phone,
+            notes: bookingData.notes
+          });
+        }
+        
+        showSuccess(bookingData);
+        
+      } catch (error) {
+        console.error('Booking error:', error);
+        showError('Er is iets misgegaan bij het boeken. Probeer het opnieuw of neem contact met ons op.');
+        el.submitBtn.disabled = false;
+        el.submitBtn.textContent = 'Afspraak boeken';
+      }
+    });
+
+    // === SHOW SUCCESS ===
+    function showSuccess(bookingData) {
+      el.body.innerHTML = `
+        <div class="koen-success">
+          <div class="koen-success-icon">✓</div>
+          <h3>Afspraak bevestigd!</h3>
+          <p>
+            Beste ${bookingData.name},<br><br>
+            Uw afspraak voor een <strong>${bookingData.massageType}</strong> is succesvol geboekt.<br><br>
+            <strong>Datum:</strong> ${formatDate(bookingData.date)}<br>
+            <strong>Tijd:</strong> ${bookingData.time} uur<br><br>
+            U ontvangt een bevestiging per e-mail op <strong>${bookingData.email}</strong><br><br>
+            Bij vragen kunt u contact met ons opnemen.<br><br>
+            We kijken ernaar uit u te verwelkomen!
+          </p>
+          <div class="koen-info-box" style="margin-top: 30px;">
+            <strong>Belangrijke informatie:</strong><br>
+            • Kom 5 minuten voor uw afspraak aan<br>
+            • Draag comfortabele kleding<br>
+            • Bij annulering, bel minimaal 24 uur van tevoren
+          </div>
+        </div>
+      `;
+    }
+
+    // === MONTH NAVIGATION ===
+    el.prevMonth.addEventListener('click', () => {
+      const newMonth = new Date(state.currentMonth);
+      newMonth.setMonth(newMonth.getMonth() - 1);
+      
+      const minMonth = new Date(getMinDate().getFullYear(), getMinDate().getMonth(), 1);
+      if (newMonth >= minMonth) {
+        state.currentMonth = newMonth;
+        renderCalendar();
+      }
+    });
+
+    el.nextMonth.addEventListener('click', () => {
+      const newMonth = new Date(state.currentMonth);
+      newMonth.setMonth(newMonth.getMonth() + 1);
+      
+      const maxMonth = getMaxDate();
+      if (newMonth <= maxMonth) {
+        state.currentMonth = newMonth;
+        renderCalendar();
+      }
+    });
+
+    // === INITIALIZATION ===
+    function init() {
+      loadAvailability();
+      renderCalendar();
+      
+      console.log('🌿 Koen Oosterse Massagepraktijk Booking System geladen');
+      console.log('💡 Typ "theo" gevolgd door "koen123" voor admin toegang');
+      console.log('⚙️ Configureer de API keys in de code om de volledige functionaliteit te activeren');
+    }
+
+    init();
+  })();
+  </script>
+</body>
+</html>
